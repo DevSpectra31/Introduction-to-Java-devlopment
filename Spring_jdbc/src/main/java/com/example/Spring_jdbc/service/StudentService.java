@@ -1,34 +1,37 @@
 package com.example.Spring_jdbc.service;
 
+import com.example.Spring_jdbc.Repository.StudentRepository;
 import com.example.Spring_jdbc.model.Student;
-import com.example.Spring_jdbc.repository.StudentRepository;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
 
 @Service
 public class StudentService {
-    private final StudentRepository studentRepository;
-    public StudentService(StudentRepository studentRepository){
-        this.studentRepository=studentRepository;
+
+    StudentRepository studentRepository;
+
+    public StudentService(StudentRepository studentRepository) {
+        this.studentRepository = studentRepository;
     }
 
-    public void savedStudent(Student student){
+    public void createStudent(Student student) {
         studentRepository.addStudent(student);
     }
 
-    public Student getStudentById(long id){
-        return studentRepository.getUserById(id);
-    }
-    public List<Student> getAllStudents(){
+    public List<Student> getAllStudents() {
         return studentRepository.getStudent();
     }
 
-    public void updateStudent(long id,Student student){
-        studentRepository.updateUser(id, student);
+    public Student getStudentById(Long id) {
+        return studentRepository.getUserById(id);
     }
 
-    public void deleteStudentById(long id){
-        studentRepository.deleteUser(id);
+    public void updateStudent(Student student) {
+        studentRepository.updateStudent(student, student.getId());
+    }
+
+    public void deleteStudent(Long id) {
+        studentRepository.deleteStudent(id);
     }
 }
