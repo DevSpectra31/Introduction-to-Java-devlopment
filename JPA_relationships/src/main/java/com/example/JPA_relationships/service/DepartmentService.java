@@ -10,13 +10,25 @@ import org.springframework.transaction.annotation.Transactional;
 @Service
 public class DepartmentService {
     private DepartmentRepository departmentRepository;
+    private StudentRepository studentRepository;
 
-    public DepartmentService(DepartmentRepository departmentRepository){
+    public DepartmentService(DepartmentRepository departmentRepository,StudentRepository studentRepository){
         this.departmentRepository=departmentRepository;
+        this.studentRepository=studentRepository;
     }
 
     @Transactional
     public void createDepartment(Department department) {
+        departmentRepository.saveDepartment(department);
+    }
+
+    @Transactional
+    public void createDepartmentWithStudent(Department department,String StudentName){
+        Student student = new Student();
+        student.setName(StudentName);
+        student.setDepartment(department);
+        department.getStudents().add(student);
+        studentRepository.saveStudent(student);
         departmentRepository.saveDepartment(department);
     }
 

@@ -20,6 +20,11 @@ public class DepartmentController {
         departmentService.createDepartment(department);
         return ResponseEntity.ok("department created successfully");
     }
+    @PostMapping("/withstudent")
+    public ResponseEntity<String> createDeapartmentwithStudent(@RequestBody Department department,@RequestParam String StudentName){
+        departmentService.createDepartmentWithStudent(department,StudentName);
+        return ResponseEntity.ok("department created successfully");
+    }
 
     @GetMapping("/{id}")
     public ResponseEntity<Department> getDepartmentByid(@PathVariable long id){
