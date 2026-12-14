@@ -14,7 +14,6 @@ public class OrderService {
         this.orderRepository=orderRepository;
         this.paymentAuditService=paymentAuditService;
     }
-    @Transactional
     public void placeOrder(Order order){
         orderRepository.save(order);
         try{
