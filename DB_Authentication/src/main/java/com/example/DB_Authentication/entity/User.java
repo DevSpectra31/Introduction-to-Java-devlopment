@@ -44,17 +44,26 @@ public class User {
         return isEnabled;
     }
 
+
     public void setEnabled(boolean enabled) {
         isEnabled = enabled;
     }
 
     @Column()
     private boolean isEnabled = true;
-    @ManyToMany
+
+    @ManyToMany(
+            fetch = FetchType.EAGER)
             @JoinTable(name = "users_roles",
             joinColumns = @JoinColumn(name = "user_id"),
             inverseJoinColumns = @JoinColumn(name = "role_id"))
-
-
     Set<Role> roles = new HashSet<>();
+
+    public Set<Role> getRoles() {
+        return roles;
+    }
+
+    public void setRoles(Set<Role> roles) {
+        this.roles = roles;
+    }
 }
